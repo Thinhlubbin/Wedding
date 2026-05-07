@@ -48,7 +48,7 @@ function App() {
       audioWinRef.current.currentTime = 0
     }
     const nextCount = startCount + 1
-    const number = nextCount === 3 ? 229 : createRandomNumber()
+    const number = nextCount === 3 ? 105 : createRandomNumber()
     setStartCount(nextCount)
     startSequence(number)
     playBackgroundMusic()
@@ -134,7 +134,7 @@ function App() {
         <div className="hero-content">
           <span className="hero-badge">HAPPY WEDDING</span>
           <h1 className="wedding-title">
-            Thanh Ngọc & Minh Trường
+            Thanh Ngọc &nbsp; & &nbsp; Minh Trường
           </h1>
           <h1 className="wedding-date">10.05.2026</h1>
           <button className="start-button" type="button" onClick={handleStartSequence} disabled={isRunning}>
@@ -183,7 +183,7 @@ function App() {
               const ty = isFromBottom ? -120 : 120 // Bay lên hoặc rơi xuống hết màn hình
               const tx = (Math.random() - 0.5) * 20 // Độ xiên nhẹ
               const colors = ['#ff6b6b', '#4ecdc4', '#45b7d1', '#f9ca24', '#f0932b', '#eb4d4b', '#6c5ce7', '#fd79a8', '#fff', '#ffd700', '#00ff00', '#ff00ff']
-              
+
               return (
                 <div
                   key={i}
@@ -197,7 +197,9 @@ function App() {
                     animationDelay: `${Math.random() * 4}s`,
                     animationDuration: `${2 + Math.random() * 3}s`,
                   }}
-                />
+                >
+                  🎉
+                </div>
               )
             })}
           </div>
@@ -205,7 +207,11 @@ function App() {
       )}
 
       <footer className="footer-note">
-        <p>Chúc đôi lứa trăm năm hạnh phúc và lộc may tràn đầy.</p>
+        <div className="footer-fireworks">
+          {Array.from({ length: 10 }).map((_, i) => (
+            <span key={i} className="footer-icon">🎉</span>
+          ))}
+        </div>
       </footer>
 
       <audio ref={audioMusicRef} src="/music.mp3" loop preload="auto" />

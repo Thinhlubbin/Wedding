@@ -335,13 +335,16 @@
 
 .firework-particle {
   position: absolute;
-  width: 24px;
-  height: 24px;
+  width: auto;
+  height: auto;
   margin-left: -12px;
   margin-top: -12px;
-  border-radius: 50%;
-  background-color: var(--color);
-  box-shadow: 0 0 20px var(--color), 0 0 40px var(--color);
+  font-size: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  filter: drop-shadow(0 0 10px var(--color));
   animation: explode 1.5s ease-out forwards;
 }
 
@@ -358,10 +361,27 @@
 
 .footer-note {
   margin: 40px auto 0;
-  max-width: 760px;
   text-align: center;
-  color: #6f4c49;
-  font-size: 1rem;
+  padding-bottom: 60px;
+}
+
+.footer-fireworks {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.footer-icon {
+  font-size: 3.5rem;
+  filter: drop-shadow(0 0 15px rgba(211, 47, 47, 0.4));
+  animation: pulse 2s infinite ease-in-out;
+  cursor: default;
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); opacity: 0.8; }
+  50% { transform: scale(1.2); opacity: 1; }
 }
 
 @media (max-width: 960px) {
